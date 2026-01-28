@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CATE - Our Partners</title>
+    
+    <link rel="icon" type="image/png" href="Only CATE.png">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS Variables --- */
+        :root {
+            --primary: #006F8F;
+            --primary-dark: #005a75;
+            --primary-light: #009ebf;
+            --accent-blue: #3b82f6;
+            --bg-body: #f8fafc;
+            --surface-color: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+            --shadow-md: 0 10px 30px rgba(0,0,0,0.08);
+            --shadow-glow: 0 8px 25px rgba(0, 111, 143, 0.25);
+            --accent-bg: rgba(0, 111, 143, 0.08);
+            --success: #10b981;
+            --dark-footer: #001f2b;
+            --gradient-text: linear-gradient(135deg, var(--text-main) 0%, var(--primary) 100%);
+        }
+
+        [data-theme="dark"] {
+            --primary: #00d2be; --primary-dark: #00a090; --bg-body: #0f172a;
+            --surface-color: #1e293b; --text-main: #f1f5f9; --text-muted: #94a3b8;
+            --border-color: #334155; --shadow-md: 0 8px 30px rgba(0,0,0,0.4); --dark-footer: #0b1116;
+            --accent-bg: rgba(0, 210, 190, 0.1);
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Outfit', 'Inter', 'Cairo', sans-serif;
+            background-color: var(--bg-body); color: var(--text-main);
+            margin: 0; padding: 0; transition: background-color 0.4s ease, color 0.4s ease;
+            min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden;
+            position: relative; 
+        }
+
+        /* --- Gears Animation --- */
+        .gears-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; overflow: hidden; }
+        .gear-svg { position: absolute; fill: none; stroke: #009DC2; stroke-width: 15px; opacity: 0.08; }
+        @keyframes rotate-cw { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes rotate-ccw { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+        .g-cluster-1-big { top: -120px; right: -120px; width: 650px; height: 650px; animation: rotate-cw 80s linear infinite; }
+        .g-cluster-1-small { top: 380px; right: 80px; width: 250px; height: 250px; animation: rotate-ccw 30s linear infinite; opacity: 0.1; }
+        .g-cluster-2-big { bottom: -100px; left: -100px; width: 500px; height: 500px; animation: rotate-ccw 60s linear infinite; }
+        .g-cluster-2-small { bottom: 250px; left: 180px; width: 200px; height: 200px; animation: rotate-cw 24s linear infinite; opacity: 0.1; }
+
+        /* --- Header Styles (MATCHED WITH INDEX.HTML) --- */
+        header { 
+            background-color: var(--surface-color); 
+            padding: 0 5%; 
+            display: flex; align-items: center; justify-content: space-between; 
+            position: sticky; top: 0; z-index: 1000; 
+            border-bottom: 1px solid var(--border-color); 
+            transition: all 0.3s ease; 
+            height: 90px; /* Fixed Height */
+            overflow: visible; 
+        }
+
+        header.header-scrolled {
+            background-color: var(--surface-color) !important;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border-bottom: none;
+            height: 90px;
+        }
+
+        /* --- Logo Settings --- */
+        .logo-area { 
+            position: relative;
+            display: flex; 
+            align-items: center; 
+            width: 210px; 
+            height: 100%;
+            cursor: pointer; 
+        }
+
+        .cate-logo { 
+            position: absolute;
+            top: -25px; 
+            left: 0;
+            height: 175px; 
+            width: auto;
+            object-fit: contain; 
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1)); 
+            z-index: 1100;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo-area:hover .cate-logo { transform: scale(1.02); }
+        
+        .main-nav { display: flex; gap: 30px; }
+        
+        .nav-link { 
+            text-decoration: none; 
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: 0.3s; 
+            position: relative;
+            letter-spacing: 0.3px;
+        }
+        .nav-link:hover, .nav-link.active { color: var(--primary); }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background-color: var(--primary); transition: width 0.3s; border-radius: 2px; }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+        .header-right { display: flex; align-items: center; gap: 20px; }
+        
+        .atlas-container {
+            display: flex;
+            align-items: center;
+            cursor: pointer; 
+            transition: transform 0.3s;
+        }
+        .atlas-container:hover { transform: scale(1.05); }
+        
+        .atlas-logo { 
+            height: 45px; 
+            object-fit: contain; 
+        }
+
+        button { border: none; outline: none; cursor: pointer; font-family: inherit; transition: 0.3s; }
+        
+        /* Mobile Menu */
+        .menu-btn { display: none; background: transparent; font-size: 1.8rem; color: var(--text-main); border: none; cursor: pointer; transition: 0.3s; }
+        .menu-btn:hover { color: var(--primary); transform: scale(1.1); }
+        .mobile-menu { position: fixed; top: 0; right: -320px; width: 320px; max-width: 85vw; height: 100vh; background: var(--surface-color); box-shadow: -10px 0 30px rgba(0,0,0,0.1); z-index: 1001; transition: 0.6s cubic-bezier(0.77, 0, 0.175, 1); padding: 30px; display: flex; flex-direction: column; gap: 40px; border-top-left-radius: 30px; border-bottom-left-radius: 30px; }
+        .mobile-menu.active { right: 0; }
+        .mobile-menu-header { display: flex; justify-content: space-between; align-items: center; }
+        
+        /* Standard Mobile Menu Logo */
+        .mobile-logo { height: 60px; filter: none; opacity: 1; transition: 0.3s; }
+        
+        .close-menu { font-size: 1.5rem; color: var(--text-muted); width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--accent-bg); }
+        .close-menu:hover { background: var(--primary); color: white; transform: rotate(90deg); }
+        .mobile-links { display: flex; flex-direction: column; gap: 15px; overflow-y: auto; }
+        .nav-link-mobile { display: flex; align-items: center; gap: 15px; text-decoration: none; color: var(--text-main); font-size: 1.2rem; font-weight: 700; padding: 15px; border-radius: 15px; transition: 0.3s; opacity: 0; transform: translateX(30px); }
+        .nav-link-mobile i { color: var(--primary); font-size: 1.4rem; width: 30px; text-align: center; transition: 0.3s; }
+        .nav-link-mobile:hover, .nav-link-mobile.active { background: var(--accent-bg); color: var(--primary); transform: translateX(10px); }
+        .mobile-menu.active .nav-link-mobile { opacity: 1; transform: translateX(0); transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.77, 0, 0.175, 1); transition-delay: calc(0.1s * var(--i)); }
+        .overlay-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; opacity: 0; visibility: hidden; transition: 0.4s; backdrop-filter: blur(3px); }
+        .overlay-bg.active { opacity: 1; visibility: visible; }
+
+        /* --- CLIENTS PAGE SPECIFIC STYLES --- */
+        .clients-hero { background: linear-gradient(135deg, #2c4a63 0%, #1a324b 100%); padding: 100px 5%; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; min-height: 50vh; color: white; }
+        .watermark { position: absolute; top: 50%; right: 5%; transform: translateY(-50%); font-size: 25rem; font-weight: 900; color: rgba(255, 255, 255, 0.03); line-height: 1; z-index: 0; pointer-events: none; }
+        .clients-container { max-width: 1200px; width: 100%; display: flex; align-items: center; gap: 80px; position: relative; z-index: 1; }
+        .logo-wrapper { flex: 1; display: flex; justify-content: flex-end; opacity: 0; transform: translateX(-50px); animation: slideInLeft 1s ease forwards; }
+        .logo-wrapper img { max-width: 420px; filter: brightness(0) invert(1); transition: transform 0.5s ease; }
+        .logo-wrapper img:hover { transform: scale(1.05) rotate(-2deg); }
+        .text-wrapper { flex: 1.5; text-align: left; opacity: 0; transform: translateX(50px); animation: slideInRight 1s ease forwards 0.3s; }
+        .text-wrapper h1 { font-size: 3.5rem; font-weight: 800; margin-bottom: 20px; letter-spacing: -1px; }
+        .text-wrapper p { font-size: 1.2rem; line-height: 1.8; color: rgba(255, 255, 255, 0.9); max-width: 600px; }
+
+        .clients-categories-section { padding: 60px 5%; background-color: transparent; flex: 1; position: relative; z-index: 1; }
+        .category-block { max-width: 1200px; margin: 0 auto 80px; opacity: 0; animation: fadeInUp 0.8s ease forwards; scroll-margin-top: 160px; }
+        .category-block:nth-child(2) { animation-delay: 0.1s; }
+        .category-block:nth-child(3) { animation-delay: 0.2s; }
+        .category-title { text-align: center; margin-bottom: 30px; position: relative; }
+        .category-title h3 { font-size: 1.6rem; color: var(--text-main); font-weight: 800; display: inline-block; padding-bottom: 10px; border-bottom: 4px solid var(--primary); }
+
+        .slider-wrapper-main { position: relative; background: var(--surface-color); padding: 30px 0; border-radius: 20px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); }
+        
+        .slider-wrapper-main::before, .slider-wrapper-main::after { content: ''; position: absolute; top: 0; bottom: 0; width: 100px; z-index: 2; pointer-events: none; }
+        .slider-wrapper-main::before { left: 0; background: linear-gradient(to right, var(--surface-color), transparent); }
+        .slider-wrapper-main::after { right: 0; background: linear-gradient(to left, var(--surface-color), transparent); }
+
+        .logos-scroll-wrapper { 
+            display: flex; 
+            gap: 25px; 
+            overflow-x: auto; 
+            padding: 20px 50px; 
+            width: 100%; 
+            scrollbar-width: none; 
+            scroll-behavior: smooth; /* Essential for JS Scroll */
+        }
+        .logos-scroll-wrapper::-webkit-scrollbar { display: none; }
+
+        /* ✅ BUTTON ANIMATIONS (DESKTOP) */
+        .scroll-btn { 
+            background: var(--surface-color); 
+            border: 1px solid var(--border-color); 
+            color: var(--primary); 
+            width: 45px; height: 45px; 
+            border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center; 
+            cursor: pointer; 
+            position: absolute; top: 50%; 
+            transform: translateY(-50%); 
+            z-index: 5; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+            font-size: 1.1rem; 
+            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), background-color 0.3s, color 0.3s;
+        }
+
+        /* Hover: Move Left Arrow to Left */
+        .scroll-btn.left:hover { 
+            transform: translateY(-50%) translateX(-6px) scale(1.05); 
+            background: var(--primary); 
+            color: white; 
+            box-shadow: 0 8px 20px rgba(0, 111, 143, 0.2);
+        }
+
+        /* Hover: Move Right Arrow to Right */
+        .scroll-btn.right:hover { 
+            transform: translateY(-50%) translateX(6px) scale(1.05); 
+            background: var(--primary); 
+            color: white; 
+            box-shadow: 0 8px 20px rgba(0, 111, 143, 0.2);
+        }
+
+        /* Active: Press Effect */
+        .scroll-btn:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        .scroll-btn.left { left: -22px; } 
+        .scroll-btn.right { right: -22px; }
+
+        /* ✅ CLIENT CARD (CLEAN) */
+        .client-logo-card { 
+            min-width: 170px; 
+            height: 180px; 
+            background: var(--bg-body); 
+            border-radius: 16px; 
+            border: 1px solid var(--border-color); 
+            display: flex; flex-direction: column; align-items: center; justify-content: center; 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            padding: 15px; 
+            position: relative;
+            /* No Snap Align here for Desktop to prevent fighting JS */
+        }
+        
+        /* Desktop Hover only */
+        @media (min-width: 769px) {
+            .client-logo-card:hover { 
+                background: white; 
+                border-color: var(--primary); 
+                transform: translateY(-8px); 
+                box-shadow: 0 10px 20px rgba(0, 111, 143, 0.15); 
+            }
+        }
+
+        .client-logo-card img { max-width: 100%; max-height: 80px; object-fit: contain; filter: none; opacity: 1; transition: all 0.3s ease; pointer-events: none; }
+        .client-name { margin-top: 10px; font-size: 0.85rem; font-weight: 700; color: var(--text-main); text-align: center; }
+        .logo-box { width: 100%; height: 80px; display: flex; align-items: center; justify-content: center; border-radius: 8px; transition: 0.3s; }
+
+        .join-cta-section { background: linear-gradient(135deg, var(--primary) 0%, var(--accent-blue) 100%); color: white; text-align: center; padding: 60px 20px; margin: 40px auto 0; max-width: 1000px; border-radius: 30px; position: relative; overflow: hidden; box-shadow: var(--shadow-glow); }
+        .join-cta-content { position: relative; z-index: 2; }
+        .join-cta-section h2 { font-size: 2.5rem; font-weight: 800; margin-bottom: 15px; }
+        .join-cta-section p { font-size: 1.1rem; opacity: 0.9; margin-bottom: 30px; }
+        .btn-join { background: white; color: var(--primary); padding: 12px 35px; border-radius: 50px; font-weight: 700; text-decoration: none; display: inline-block; transition: 0.3s; }
+        .btn-join:hover { transform: scale(1.05); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+
+        .back-to-top { position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px; background: var(--primary); color: white; border: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.2); transition: 0.3s; opacity: 0; pointer-events: none; z-index: 1000; }
+        .back-to-top.show { opacity: 1; pointer-events: all; }
+        .back-to-top:hover { background: var(--primary-dark); transform: translateY(-5px); }
+
+        @keyframes slideInLeft { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes slideInRight { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- Footer Styles --- */
+        .footer-section { background-color: var(--dark-footer); color: #fff; padding: 70px 5% 40px; margin-top: auto; width: 100%; border-top: 5px solid var(--primary); position: relative; flex-shrink: 0; }
+        .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; padding-top: 20px; text-align: left; }
+        .footer-col h4 { font-size: 1.3rem; margin-bottom: 30px; color: var(--primary-light); font-weight: 800; text-transform: uppercase; letter-spacing: 1px; position: relative; }
+        .footer-col h4::after { content: ''; position: absolute; left: 0; bottom: -10px; width: 40px; height: 3px; background: var(--primary); }
+        .footer-link { display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,0.7); font-size: 1.05rem; line-height: 2.2; margin-bottom: 8px; text-decoration: none; transition: 0.3s; }
+        .footer-link i { font-size: 1.2rem; color: var(--primary-light); transition: 0.3s; width: 20px; text-align: center; }
+        .footer-link:hover { color: white; transform: translateX(5px); }
+        .footer-link:hover i { transform: scale(1.2); }
+        .footer-logo { height: 60px; margin-bottom: 20px; filter: brightness(0) invert(1); opacity: 0.9; }
+        .social-links { display: flex; gap: 15px; margin-top: 25px; }
+        .social-btn { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: white; transition: 0.3s; text-decoration: none; font-size: 1.1rem; }
+        .social-btn:hover { background: var(--primary); transform: translateY(-3px); }
+        .copyright { text-align: center; margin-top: 70px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.9rem; color: rgba(255,255,255,0.4); letter-spacing: 0.5px; }
+
+        /* --- MOBILE & RESPONSIVE TWEAKS --- */
+        @media (max-width: 991px) {
+            .main-nav { display: none; }
+            .menu-btn { display: block; }
+            .header-right { gap: 15px; }
+            
+            /* Footer Mobile */
+            .footer-grid { 
+                grid-template-columns: 1fr 1fr; /* Two columns */
+                text-align: center; 
+                gap: 20px; 
+            }
+            /* First column (Logo/About) takes full width */
+            .footer-grid > .footer-col:first-child {
+                grid-column: 1 / -1; 
+                margin-bottom: 20px;
+                padding-bottom: 20px;
+                border-bottom: 1px solid rgba(255,255,255,0.05);
+            }
+            .footer-col h4 { font-size: 1.1rem; margin-bottom: 20px; }
+            .footer-col h4::after { left: 50%; transform: translateX(-50%); }
+            .footer-link { justify-content: center; font-size: 0.9rem; white-space: nowrap; }
+            .social-links { justify-content: center; }
+
+            .clients-container { flex-direction: column; text-align: center; gap: 40px; }
+            .logo-wrapper { justify-content: center; }
+            .text-wrapper { text-align: center; }
+            .watermark { font-size: 15rem; right: 50%; transform: translateX(50%); top: 10%; }
+        }
+
+        @media (max-width: 768px) {
+            header, header.header-scrolled { height: 70px; padding: 0 15px; }
+            
+            /* Logo resizing for tablet/mobile */
+            .logo-area { width: auto; height: 100%; }
+            .cate-logo { 
+                height: 120px; 
+                top: -15px; 
+                position: absolute;
+            }
+            .atlas-logo { height: 32px; }
+            
+            .g-cluster-1-big, .g-cluster-2-big { display: none; }
+            .g-cluster-1-small { top: 150px; width: 150px; height: 150px; }
+            
+            /* ✅ MOBILE OPTIMIZED SWIPE */
+            .logos-scroll-wrapper { 
+                gap: 20px; 
+                padding: 15px 35px; /* مساحة جانبية لعدم تغطية الأسهم */
+                scroll-snap-type: x mandatory; 
+                -webkit-overflow-scrolling: touch; 
+            }
+
+            .client-logo-card { 
+                min-width: 130px; 
+                height: 140px;
+                padding: 10px;
+                scroll-snap-align: start; /* محاذاة تلقائية عند السحب */
+            }
+            .client-logo-card img { max-height: 50px; }
+            .client-name { font-size: 0.75rem; margin-top: 5px; }
+            .logo-box { height: 60px; }
+            
+            /* ✅ MOBILE OPTIMIZED ARROWS */
+            .scroll-btn { 
+                width: 35px; height: 35px;
+                font-size: 0.9rem;
+                opacity: 1; /* جعلها واضحة دائماً */
+                z-index: 10;
+                background: rgba(255, 255, 255, 0.9);
+                box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            }
+            .scroll-btn.left { left: -10px; }
+            .scroll-btn.right { right: -10px; }
+        }
+
+        @media (max-width: 400px) {
+            /* Small mobile adjustments */
+            /* UPDATED: Bigger Logo for small screens */
+            .cate-logo { height: 110px; top: -10px; }
+            
+            .atlas-logo { height: 28px; }
+            .menu-btn { font-size: 1.4rem; }
+            .client-logo-card { min-width: 110px; }
+            
+            /* Smaller footer text on tiny screens */
+            .footer-link { font-size: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="gears-container">
+        <svg class="gear-svg g-cluster-1-big" viewBox="0 0 512 512"><path d="M495.9 166.6c3.2 8.7 .5 18.4-6.4 24.6l-43.3 39.4c1.1 8.3 1.7 16.8 1.7 25.4s-.6 17.1-1.7 25.4l43.3 39.4c6.9 6.2 9.6 15.9 6.4 24.6c-4.4 11.9-9.7 23.3-15.8 34.3l-4.7 8.1c-6.6 11-14 21.4-22.1 31.2c-5.9 7.2-15.7 9.6-24.5 6.8l-55.7-17.7c-13.4 10.3-28.2 18.9-44 25.4l-12.5 57.1c-2 9.1-9 16.3-18.2 17.8c-13.8 2.3-28 3.5-42.5 3.5s-28.7-1.2-42.5-3.5c-9.2-1.5-16.2-8.7-18.2-17.8l-12.5-57.1c-15.8-6.5-30.6-15.1-44-25.4L83.1 425.9c-8.8 2.8-18.6 .3-24.5-6.8c-8.1-9.8-15.5-20.2-22.1-31.2l-4.7-8.1c-6.1-11-11.4-22.4-15.8-34.3c-3.2-8.7-.5-18.4 6.4-24.6l43.3-39.4C64.6 273.1 64 264.6 64 256s.6-17.1 1.7-25.4L22.4 191.2c-6.9-6.2-9.6-15.9-6.4-24.6c4.4-11.9 9.7-23.3 15.8-34.3l4.7-8.1c6.6-11 14-21.4 22.1-31.2c5.9-7.2 15.7-9.6 24.5-6.8l55.7 17.7c13.4-10.3 28.2-18.9 44-25.4l12.5-57.1c2-9.1 9-16.3 18.2-17.8C227.4 1.2 241.6 0 256 0s28.7 1.2 42.5 3.5c9.2 1.5 16.2 8.7 18.2 17.8l12.5 57.1c15.8 6.5 30.6 15.1 44 25.4l55.7-17.7c8.8-2.8 18.6-.3 24.5 6.8c8.1 9.8 15.5 20.2 22.1 31.2l4.7 8.1c6.1 11 11.4 22.4 15.8 34.3zM256 336a80 80 0 1 0 0-160 80 80 0 1 0 0 160z"/></svg>
+        <svg class="gear-svg g-cluster-1-small" viewBox="0 0 512 512">
+            <path d="M495.9 166.6c3.2 8.7 .5 18.4-6.4 24.6l-43.3 39.4c1.1 8.3 1.7 16.8 1.7 25.4s-.6 17.1-1.7 25.4l43.3 39.4c6.9 6.2 9.6 15.9 6.4 24.6c-4.4 11.9-9.7 23.3-15.8 34.3l-4.7 8.1c-6.6 11-14 21.4-22.1 31.2c-5.9 7.2-15.7 9.6-24.5 6.8l-55.7-17.7c-13.4 10.3-28.2 18.9-44 25.4l-12.5 57.1c-2 9.1-9 16.3-18.2 17.8c-13.8 2.3-28 3.5-42.5 3.5s-28.7-1.2-42.5-3.5c-9.2-1.5-16.2-8.7-18.2-17.8l-12.5-57.1c-15.8-6.5-30.6-15.1-44-25.4L83.1 425.9c-8.8 2.8-18.6 .3-24.5-6.8c-8.1-9.8-15.5-20.2-22.1-31.2l-4.7-8.1c-6.1-11-11.4-22.4-15.8-34.3c-3.2-8.7-.5-18.4 6.4-24.6l43.3-39.4C64.6 273.1 64 264.6 64 256s.6-17.1 1.7-25.4L22.4 191.2c-6.9-6.2-9.6-15.9-6.4-24.6c4.4-11.9 9.7-23.3 15.8-34.3l4.7-8.1c6.6-11 14-21.4 22.1-31.2c5.9-7.2 15.7-9.6 24.5-6.8l55.7 17.7c13.4-10.3 28.2-18.9 44-25.4l12.5-57.1c2-9.1 9-16.3 18.2-17.8C227.4 1.2 241.6 0 256 0s28.7 1.2 42.5 3.5c9.2 1.5 16.2 8.7 18.2 17.8l12.5 57.1c15.8 6.5 30.6 15.1 44 25.4l55.7-17.7c8.8-2.8 18.6-.3 24.5 6.8c8.1 9.8 15.5 20.2 22.1 31.2l4.7 8.1c6.1 11 11.4 22.4 15.8 34.3zM256 336a80 80 0 1 0 0-160 80 80 0 1 0 0 160z"/>
+        </svg>
+
+        <svg class="gear-svg g-cluster-2-big" viewBox="0 0 512 512">
+            <path d="M495.9 166.6c3.2 8.7 .5 18.4-6.4 24.6l-43.3 39.4c1.1 8.3 1.7 16.8 1.7 25.4s-.6 17.1-1.7 25.4l43.3 39.4c6.9 6.2 9.6 15.9 6.4 24.6c-4.4 11.9-9.7 23.3-15.8 34.3l-4.7 8.1c-6.6 11-14 21.4-22.1 31.2c-5.9 7.2-15.7 9.6-24.5 6.8l-55.7-17.7c-13.4 10.3-28.2 18.9-44 25.4l-12.5 57.1c-2 9.1-9 16.3-18.2 17.8c-13.8 2.3-28 3.5-42.5 3.5s-28.7-1.2-42.5-3.5c-9.2-1.5-16.2-8.7-18.2-17.8l-12.5-57.1c-15.8-6.5-30.6-15.1-44-25.4L83.1 425.9c-8.8 2.8-18.6 .3-24.5-6.8c-8.1-9.8-15.5-20.2-22.1-31.2l-4.7-8.1c-6.1-11-11.4-22.4-15.8-34.3c-3.2-8.7-.5-18.4 6.4-24.6l43.3-39.4C64.6 273.1 64 264.6 64 256s.6-17.1 1.7-25.4L22.4 191.2c-6.9-6.2-9.6-15.9-6.4-24.6c4.4-11.9 9.7-23.3 15.8-34.3l4.7-8.1c6.6-11 14-21.4 22.1-31.2c5.9-7.2 15.7-9.6 24.5-6.8l55.7 17.7c13.4-10.3 28.2-18.9 44-25.4l12.5-57.1c2-9.1 9-16.3 18.2-17.8C227.4 1.2 241.6 0 256 0s28.7 1.2 42.5 3.5c9.2 1.5 16.2 8.7 18.2 17.8l12.5 57.1c15.8 6.5 30.6 15.1 44 25.4l55.7-17.7c8.8-2.8 18.6-.3 24.5 6.8c8.1 9.8 15.5 20.2 22.1 31.2l4.7 8.1c6.1 11 11.4 22.4 15.8 34.3zM256 336a80 80 0 1 0 0-160 80 80 0 1 0 0 160z"/>
+        </svg>
+    </div>
+
+    <header>
+        <div class="logo-area" onclick="goHome()" title="Go Home">
+            <img src="CATE.png" alt="CATE" class="cate-logo">
+        </div>
+        
+        <nav class="main-nav">
+            <a href="about.html" class="nav-link">About Us</a>
+            <a href="clients.html" class="nav-link active">Our Partners</a>
+            <a href="why-us.html" class="nav-link">Why Us?</a>
+            <a href="our-work.html" class="nav-link">Our Work</a>
+            <a href="contact.html" class="nav-link">Contact Us</a>
+        </nav>
+
+        <div class="header-right">
+            <div class="atlas-container">
+                <img src="Atlas-Copco.png" alt="Atlas Copco" class="atlas-logo">
+            </div>
+            <button class="menu-btn" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </header>
+
+    <div class="overlay-bg" onclick="toggleMenu()"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+             <img src="Only CATE.png" alt="CATE" class="mobile-logo">
+             <button class="close-menu" onclick="toggleMenu()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="mobile-links">
+            <a href="about.html" class="nav-link-mobile" style="--i:1;"><i class="fa-solid fa-circle-info"></i> <span>About Us</span></a>
+            <a href="clients.html" class="nav-link-mobile active" style="--i:2;"><i class="fa-solid fa-handshake"></i> <span>Our Partners</span></a>
+            <a href="why-us.html" class="nav-link-mobile" style="--i:3;"><i class="fa-solid fa-medal"></i> <span>Why Us?</span></a>
+            <a href="our-work.html" class="nav-link-mobile" style="--i:4;"><i class="fa-solid fa-people-group"></i> <span>Our Work</span></a>
+            <a href="contact.html" class="nav-link-mobile" style="--i:5;"><i class="fa-solid fa-envelope"></i> <span>Contact Us</span></a>
+        </div>
+    </div>
+
+    <div class="clients-hero">
+        
+        <div class="clients-container">
+            <div class="logo-wrapper">
+                <img src="Only CATE.png" alt="CATE Logo">
+            </div>
+            <div class="text-wrapper">
+                <h1>Our Valued Partners</h1>
+                <p>Our Partners come from various industries and regions, each contributing to our journey of growth and success. We take pride in building long-lasting partnerships.</p>
+            </div>
+        </div>
+    </div>
+
+    <section class="clients-categories-section">
+        <div id="cat-packaging" class="category-block">
+            <div class="category-title"><h3>Packaging, Paper & Plastic</h3></div>
+            <div class="slider-wrapper-main">
+                <button class="scroll-btn left" 
+                        onmouseenter="startScrolling('slider1', -1)" 
+                        onmouseleave="stopScrolling()" 
+                        onclick="scrollStep('slider1', -1)">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                
+                <div class="logos-scroll-wrapper" id="slider1"></div>
+                
+                <button class="scroll-btn right" 
+                        onmouseenter="startScrolling('slider1', 1)" 
+                        onmouseleave="stopScrolling()" 
+                        onclick="scrollStep('slider1', 1)">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="cat-cars" class="category-block">
+            <div class="category-title"><h3>Cars, Spare Parts & Transportation</h3></div>
+            <div class="slider-wrapper-main">
+                <button class="scroll-btn left" 
+                        onmouseenter="startScrolling('slider2', -1)" 
+                        onmouseleave="stopScrolling()" 
+                        onclick="scrollStep('slider2', -1)">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                
+                <div class="logos-scroll-wrapper" id="slider2"></div>
+                
+                <button class="scroll-btn right" 
+                        onmouseenter="startScrolling('slider2', 1)" 
+                        onmouseleave="stopScrolling()" 
+                        onclick="scrollStep('slider2', 1)">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="cat-food" class="category-block">
+            <div class="category-title"><h3>Food & Beverage Industries</h3></div>
+            <div class="slider-wrapper-main">
+                <button class="scroll-btn left" 
+                        onmouseenter="startScrolling('slider3', -1)" 
+                        onmouseleave="stopScrolling()" 
+                        onclick="scrollStep('slider3', -1)">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                
+                <div class="logos-scroll-wrapper" id="slider3"></div>
+                
+                <button class="scroll-btn right" 
+                        onmouseenter="startScrolling('slider3', 1)" 
+                        onmouseleave="stopScrolling()" 
+                        onclick="scrollStep('slider3', 1)">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="cat-electrical" class="category-block">
+            <div class="category-title"><h3>Electrical & Electronic Industries</h3></div>
+            <div class="slider-wrapper-main">
+                <button class="scroll-btn left" 
+                        onmouseenter="startScrolling('slider4', -1)" 
+                        onmouseleave="stopScrolling()" 
+                        onclick="scrollStep('slider4', -1)">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                
+                <div class="logos-scroll-wrapper" id="slider4"></div>
+                
+                <button class="scroll-btn right" 
+                        onmouseenter="startScrolling('slider4', 1)" 
+                        onmouseleave="stopScrolling()" 
+                        onclick="scrollStep('slider4', 1)">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="cat-metal" class="category-block">
+            <div class="category-title"><h3>Metal, Steel & Cement Industries</h3></div>
+            <div class="slider-wrapper-main">
+                <button class="scroll-btn left" 
+                        onmouseenter="startScrolling('slider5', -1)" 
+                        onmouseleave="stopScrolling()" 
+                        onclick="scrollStep('slider5', -1)">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                
+                <div class="logos-scroll-wrapper" id="slider5"></div>
+                
+                <button class="scroll-btn right" 
+                        onmouseenter="startScrolling('slider5', 1)" 
+                        onmouseleave="stopScrolling()" 
+                        onclick="scrollStep('slider5', 1)">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="cat-medical" class="category-block">
+            <div class="category-title"><h3>Medical Sector</h3></div>
+            <div class="slider-wrapper-main">
+                <button class="scroll-btn left" 
+                        onmouseenter="startScrolling('slider6', -1)" 
+                        onmouseleave="stopScrolling()" 
+                        onclick="scrollStep('slider6', -1)">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                
+                <div class="logos-scroll-wrapper" id="slider6"></div>
+                
+                <button class="scroll-btn right" 
+                        onmouseenter="startScrolling('slider6', 1)" 
+                        onmouseleave="stopScrolling()" 
+                        onclick="scrollStep('slider6', 1)">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="cat-chemical" class="category-block">
+            <div class="category-title"><h3>Chemicals and Energy</h3></div>
+            <div class="slider-wrapper-main">
+                <button class="scroll-btn left" 
+                        onmouseenter="startScrolling('slider7', -1)" 
+                        onmouseleave="stopScrolling()" 
+                        onclick="scrollStep('slider7', -1)">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                
+                <div class="logos-scroll-wrapper" id="slider7"></div>
+                
+                <button class="scroll-btn right" 
+                        onmouseenter="startScrolling('slider7', 1)" 
+                        onmouseleave="stopScrolling()" 
+                        onclick="scrollStep('slider7', 1)">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="cat-public" class="category-block">
+            <div class="category-title"><h3>Public Facilities and Services</h3></div>
+            <div class="slider-wrapper-main">
+                <button class="scroll-btn left" 
+                        onmouseenter="startScrolling('slider8', -1)" 
+                        onmouseleave="stopScrolling()" 
+                        onclick="scrollStep('slider8', -1)">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                
+                <div class="logos-scroll-wrapper" id="slider8"></div>
+                
+                <button class="scroll-btn right" 
+                        onmouseenter="startScrolling('slider8', 1)" 
+                        onmouseleave="stopScrolling()" 
+                        onclick="scrollStep('slider8', 1)">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="cat-construction" class="category-block">
+            <div class="category-title"><h3>Contracting and Construction</h3></div>
+            <div class="slider-wrapper-main">
+                <button class="scroll-btn left" 
+                        onmouseenter="startScrolling('slider9', -1)" 
+                        onmouseleave="stopScrolling()" 
+                        onclick="scrollStep('slider9', -1)">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                
+                <div class="logos-scroll-wrapper" id="slider9"></div>
+                
+                <button class="scroll-btn right" 
+                        onmouseenter="startScrolling('slider9', 1)" 
+                        onmouseleave="stopScrolling()" 
+                        onclick="scrollStep('slider9', 1)">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="cat-textile" class="category-block">
+            <div class="category-title"><h3>Textiles and Clothing</h3></div>
+            <div class="slider-wrapper-main">
+                <button class="scroll-btn left" 
+                        onmouseenter="startScrolling('slider10', -1)" 
+                        onmouseleave="stopScrolling()" 
+                        onclick="scrollStep('slider10', -1)">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                
+                <div class="logos-scroll-wrapper" id="slider10"></div>
+                
+                <button class="scroll-btn right" 
+                        onmouseenter="startScrolling('slider10', 1)" 
+                        onmouseleave="stopScrolling()" 
+                        onclick="scrollStep('slider10', 1)">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="join-cta-section">
+            <div class="join-cta-content">
+                <h2>Partner with Excellence</h2>
+                <p>Join over 500+ satisfied partners across Egypt who trust CATE for their air solution needs.</p>
+                <a href="index.html" class="btn-join">Contact Us Today</a>
+            </div>
+        </div>
+    </section>
+
+    <button id="backToTop" class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <div class="footer-section">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <img src="Only CATE.png" class="footer-logo" alt="CATE">
+                <p class="footer-text">Advanced Air Solutions for a better tomorrow. Quality, Reliability, and Efficiency.</p>
+                <div class="social-links">
+                    <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="social-btn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Our Locations</h4>
+                <a href="https://maps.app.goo.gl/CmwhsiRM15hQeUJn7?g_st=aw" target="_blank" class="footer-link"><i class="fa-solid fa-location-dot"></i> 10th of Ramadan</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=29.9528662,30.9135371" target="_blank" class="footer-link"><i class="fa-solid fa-location-dot"></i> 6th of October</a>
+                <a href="https://www.google.com/maps/search/?api=1&query=30.386,30.511" target="_blank" class="footer-link"><i class="fa-solid fa-location-dot"></i> Sadat City</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <a href="mailto:info@cate-eg.com" class="footer-link"><i class="fa-solid fa-envelope"></i> info@cate-eg.com</a>
+                <a href="tel:020021234567" class="footer-link"><i class="fa-solid fa-phone"></i> 02.002.123.4567</a>
+            </div>
+        </div>
+        <div class="copyright">© Copyright 2025 www.cate-eg.com. All Rights Reserved | created by Abdelrahman khedr</div>
+    </div>
+
+    <script>
+        /* =========================================
+           CLIENT DATA (STATIC)
+           ========================================= */
+        
+        const defaultClients = [
+            { name: "AL Bardy for papermaking", img: "Packaging, Paper & Plastic/AL Bardy for papermaking.png", sliderId: "slider1" },
+            { name: "Bericap for plastic covers", img: "Packaging, Paper & Plastic/Bericap for  plastic covers.png", sliderId: "slider1" },
+            { name: "CEPack for Packaging Materials", img: "Packaging, Paper & Plastic/CEPack for Packaging Materials.png", sliderId: "slider1" },
+            { name: "HiPack for Packaging Materials", img: "Packaging, Paper & Plastic/HiPack for Packaging Materials.png", sliderId: "slider1" },
+            { name: "Huhtamaki Packaging Egypt", img: "Packaging, Paper & Plastic/Huhtamaki Packaging Egypt.png", sliderId: "slider1" },
+            { name: "Misr El Nour Group", img: "Packaging, Paper & Plastic/Misr El Nour Group of Companies.png", sliderId: "slider1" },
+            { name: "Misr El-hegaz Group", img: "Packaging, Paper & Plastic/Misr El-hegaz Group of Companies.png", sliderId: "slider1" },
+            { name: "Sanita Consumer Products", img: "Packaging, Paper & Plastic/Sanita Consumer Products.png", sliderId: "slider1" },
+
+            { name: "Bavarian Automobile Manufacturing", img: "Cars, Spare Parts & Transportation/Bavarian Automobile Manufacturing.png", sliderId: "slider2" },
+            { name: "Toyota Egypt", img: "Cars, Spare Parts & Transportation/Toyota Egypt.png", sliderId: "slider2" },{ name: "Toyota Egypt", img: "Cars, Spare Parts & Transportation/Toyota Egypt.png", sliderId: "slider2" },
+            { name: "Egyptian European Automobiles (Citroën)", img: "Cars, Spare Parts & Transportation/Egyptian European Automobiles (Citroën).png", sliderId: "slider2" },
+            { name: "MG Mansour", img: "Cars, Spare Parts & Transportation/MG Mansour.png", sliderId: "slider2" },
+            { name: "Mansour Motors", img: "Cars, Spare Parts & Transportation/Mansour Motors.png", sliderId: "slider2" },
+            { name: "Mansour Motors", img: "Cars, Spare Parts & Transportation/Mansour Motors.png", sliderId: "slider2" },
+            { name: "AVICO Filters for the manufacture of automotive filters", img: "Cars, Spare Parts & Transportation/AVICO Filters for the manufacture of automotive filters.png", sliderId: "slider2" },
+            { name: "Copreci Egypt", img: "Cars, Spare Parts & Transportation/Copreci Egypt.png", sliderId: "slider2" },
+            { name: "Egyptian International Motors (Renault)", img: "Cars, Spare Parts & Transportation/Egyptian International Motors (Renault).png", sliderId: "slider2" },
+            { name: "Egyptian International Trading and Agencies (Kia Motors)", img: "Cars, Spare Parts & Transportation/Egyptian International Trading and Agencies (Kia Motors).png", sliderId: "slider2" },
+            { name: "Geyushi for Transportation Manufacturing", img: "Cars, Spare Parts & Transportation/Geyushi for Transportation Manufacturing.png", sliderId: "slider2" },
+            { name: "Ghabbour Auto Egypt", img: "Cars, Spare Parts & Transportation/Ghabbour Auto Egypt.png", sliderId: "slider2" },
+            { name: "Leoni Wiring Systems Egypt", img: "Cars, Spare Parts & Transportation/Leoni Wiring Systems Egypt.png", sliderId: "slider2" },
+            { name: "Mantrac Egypt", img: "Cars, Spare Parts & Transportation/Mantrac Egypt.png", sliderId: "slider2" },
+            
+
+            { name: "Afia International Egypt", img: "Food & Beverage Industries/Afia International Egypt.png", sliderId: "slider3" },
+            { name: "Al Fajr Medical (Medical Nutrition)", img: "Food & Beverage Industries/Al Fajr Medical (Medical Nutrition).png", sliderId: "slider3" },
+            { name: "Al-Doha Food Industries", img: "Food & Beverage Industries/Al-Doha Food Industries.png", sliderId: "slider3" },
+            { name: "Al-Shanwan Delta Sweets", img: "Food & Beverage Industries/Al-Shanwan Delta Sweets.png", sliderId: "slider3" },
+            { name: "Chemiteczymes", img: "Food & Beverage Industries/Chemiteczymes.png", sliderId: "slider3" },
+            { name: "Domty", img: "Food & Beverage Industries/Domty.png", sliderId: "slider3" },
+            { name: "Edita Food Industries", img: "Food & Beverage Industries/Edita Food Industries.png", sliderId: "slider3" },
+            { name: "Egyptian Swiss Pasta", img: "Food & Beverage Industries/Egyptian Swiss Pasta.png", sliderId: "slider3" },
+            { name: "EL-MALEKA Food Industries", img: "Food & Beverage Industries/EL-MALEKA Food Industries.png", sliderId: "slider3" },
+            { name: "GULF Canning Company", img: "Food & Beverage Industries/GULF Canning Company.png", sliderId: "slider3" },
+            { name: "Hai Food for Food Industries", img: "Food & Beverage Industries/Hai Food for Food Industries.png", sliderId: "slider3" },
+            { name: "Nestle Waters", img: "Food & Beverage Industries/Nestle Waters.png", sliderId: "slider3" },
+            { name: "Pyramids Poultry", img: "Food & Beverage Industries/Pyramids Poultry.png", sliderId: "slider3" },
+            { name: "RAYA Foods", img: "Food & Beverage Industries/RAYA Foods.png", sliderId: "slider3" },
+            { name: "Savola Snacks", img: "Food & Beverage Industries/Savola Snacks.png", sliderId: "slider3" },
+            { name: "Senorita Food Industries", img: "Food & Beverage Industries/Senorita Food Industries.png", sliderId: "slider3" },
+            { name: "Silo Foods", img: "Food & Beverage Industries/Silo Foods.png", sliderId: "slider3" },
+
+            { name: "Electrolux Egypt for Home Appliances", img: "Electrical & Electronic Industries/Electrolux Egypt for Home Appliances.png", sliderId: "slider4" },
+            { name: "Elsewedy Electric Group", img: "Electrical & Electronic Industries/Elsewedy Electric Group.png", sliderId: "slider4" },
+            { name: "UNIONAIR Egypt", img: "Electrical & Electronic Industries/UNIONAIR Egypt.png", sliderId: "slider4" },
+            { name: "Zenouki Group for Electrical Appliances", img: "Electrical & Electronic Industries/Zenouki Group for Electrical Appliances.png", sliderId: "slider4" },
+
+            { name: "Asfour Crystal", img: "Metal, Steel & Cement Industries/Asfour Crystal.png", sliderId: "slider5" },
+            { name: "Dr. Grish for Glass", img: "Metal, Steel & Cement Industries/Dr. Grish for Glass.png", sliderId: "slider5" },
+            { name: "Egyptian National Company for Marble and Granite", img: "Metal, Steel & Cement Industries/Egyptian National Company for Marble and Granite.png", sliderId: "slider5" },
+            { name: "Egyptian National Development and Growth", img: "Metal, Steel & Cement Industries/Egyptian National Development and Growth.png", sliderId: "slider5" },
+            { name: "El Marakby Steel", img: "Metal, Steel & Cement Industries/El Marakby Steel.png", sliderId: "slider5" },
+            { name: "Minya Portland Cement", img: "Metal, Steel & Cement Industries/Minya Portland Cement.png", sliderId: "slider5" },
+            { name: "MISR CEMENT QENA", img: "Metal, Steel & Cement Industries/MISR CEMENT QENA.png", sliderId: "slider5" },
+            { name: "Nuclear concrete mixes", img: "Metal, Steel & Cement Industries/Nuclear concrete mixes.png", sliderId: "slider5" },
+            { name: "SINAI Cement", img: "Metal, Steel & Cement Industries/SINAI Cement.png", sliderId: "slider5" },
+            { name: "Sinai White Cement", img: "Metal, Steel & Cement Industries/Sinai White Cement.png", sliderId: "slider5" },
+            { name: "South Valley for Development", img: "Metal, Steel & Cement Industries/South Valley for Development.png", sliderId: "slider5" },
+            { name: "Suez Fertilizer Manufacturing", img: "Metal, Steel & Cement Industries/Suez Fertilizer Manufacturing.png", sliderId: "slider5" },
+
+            { name: "Al Fajr Medical", img: "Medical Sector/Al Fajr Medical.png", sliderId: "slider6" },
+            { name: "NEISCO for modern water systems", img: "Medical Sector/NEISCO for modern water systems.png", sliderId: "slider6" },
+
+            { name: "Hitachi Energy Transformers", img: "Chemicals and Energy/Hitachi Energy Transformers.png", sliderId: "slider7" },
+            { name: "PETROGAS FOR Petroleum & gases ", img: "Chemicals and Energy/PETROGAS FOR Petroleum & gases .png", sliderId: "slider7" },
+
+            { name: "Drinking water and sanitation in North and South Sinai ", img: "Public Facilities and Services/Drinking water and sanitation in North and South Sinai.png", sliderId: "slider8" },
+
+            { name: "CONTRACK Company", img: "Contracting and Construction/CONTRACK Company.png", sliderId: "slider9" },
+            { name: "E.I.For Civil Works", img: "Contracting and Construction/E.I.For Civil Works.png", sliderId: "slider9" },
+            { name: "Hassan Allam for Roads and Bridges", img: "Contracting and Construction/Hassan Allam for Roads and Bridges.png", sliderId: "slider9" },
+            { name: "Protection for Contracting and Designs", img: "Contracting and Construction/Protection for Contracting and Designs.png", sliderId: "slider9" },
+
+            { name: "KCG textile", img: "Textiles and Clothing/KCG textile.png", sliderId: "slider10" },
+            { name: "MK tex ", img: "Textiles and Clothing/MK tex .png", sliderId: "slider10" },
+            { name: "Royal tex", img: "Textiles and Clothing/Royal tex.png", sliderId: "slider10" },
+            { name: "Sky tex", img: "Textiles and Clothing/Sky tex.png", sliderId: "slider10" },
+            { name: "SWISS Garments", img: "Textiles and Clothing/SWISS Garments.png", sliderId: "slider10" }
+        ];
+
+        /* =========================================
+           RENDER LOGIC (SIMPLE & DIRECT)
+           ========================================= */
+
+        function renderClients() {
+            document.querySelectorAll('.logos-scroll-wrapper').forEach(el => el.innerHTML = '');
+
+            defaultClients.forEach(client => {
+                const container = document.getElementById(client.sliderId);
+                if (!container) return;
+
+                const card = document.createElement('div');
+                card.className = 'client-logo-card';
+                
+                card.innerHTML = `
+                    <div class="logo-box"><img src="${client.img}" alt="${client.name}"></div>
+                    <span class="client-name">${client.name}</span>
+                `;
+                container.appendChild(card);
+            });
+
+            setTimeout(updateScrollButtons, 100);
+        }
+
+        window.addEventListener('DOMContentLoaded', renderClients);
+        window.addEventListener('load', updateScrollButtons);
+
+
+        /* =========================================
+           UI & SCROLL FUNCTIONS
+           ========================================= */
+
+        function updateScrollButtons() {
+            const sliders = document.querySelectorAll('.slider-wrapper-main');
+            
+            sliders.forEach(wrapper => {
+                const container = wrapper.querySelector('.logos-scroll-wrapper');
+                const leftBtn = wrapper.querySelector('.scroll-btn.left');
+                const rightBtn = wrapper.querySelector('.scroll-btn.right');
+
+                if (container && leftBtn && rightBtn) {
+                    if (container.scrollWidth > container.clientWidth) {
+                        leftBtn.style.display = 'flex';
+                        rightBtn.style.display = 'flex';
+                        container.style.justifyContent = 'flex-start'; 
+                    } else {
+                        leftBtn.style.display = 'none';
+                        rightBtn.style.display = 'none';
+                        container.style.justifyContent = 'center'; 
+                    }
+                }
+            });
+        }
+        
+        window.addEventListener('resize', updateScrollButtons);
+
+        function goHome() { window.location.href = 'index.html'; }
+        
+        function toggleMenu() {
+            document.getElementById('mobileMenu').classList.toggle('active');
+            document.querySelector('.overlay-bg').classList.toggle('active');
+        }
+        
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('backToTop');
+            if (window.scrollY > 300) btn.classList.add('show');
+            else btn.classList.remove('show');
+            
+            const header = document.querySelector('header');
+            if(header) header.classList.toggle('header-scrolled', window.scrollY > 0);
+        });
+
+        /* =========================================
+           UPDATED SCROLL LOGIC (SMART MOBILE HANDLING)
+           ========================================= */
+
+        let animationFrameId; 
+        const scrollSpeed = 6; // سرعة الحركة في الديسك توب
+
+        function startScrolling(sliderId, direction) {
+            // ✅ حل المشكلة: لو الشاشة موبايل (أقل من 768px)، الغي الحركة التلقائية واخرج فوراً
+            if (window.innerWidth <= 768) return; 
+
+            const slider = document.getElementById(sliderId);
+            stopScrolling(); 
+
+            function animate() {
+                slider.scrollLeft += direction * scrollSpeed;
+                animationFrameId = requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        function stopScrolling() {
+            cancelAnimationFrame(animationFrameId);
+        }
+
+        function scrollStep(sliderId, direction) {
+            const slider = document.getElementById(sliderId);
+            if (slider) {
+                // في الموبايل الحركة بتكون مسافة معقولة، وفي الديسك توب كذلك
+                const step = window.innerWidth <= 768 ? 200 : 300;
+                slider.scrollBy({ left: direction * step, behavior: 'smooth' });
+            }
+        }
+    </script>
+
+</body>
+</html>
